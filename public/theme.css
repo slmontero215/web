@@ -203,3 +203,33 @@ input[type=file]{padding:6px}input[type=file]::file-selector-button{background:l
 .leyenda .lg.libre{background:#f4fcf9;border:1.5px solid var(--verde)}.leyenda .lg.tomado{background:#e9ecf1;border:1.5px solid #d3d8e2}
 
 .proxt{border-left:5px solid var(--verde);background:linear-gradient(90deg,#f0fbf7,#fff)}
+
+/* ---------- celular ---------- */
+@media(max-width:700px){
+  header.top{position:static;padding:8px 10px;gap:8px}
+  header.top img{height:34px;padding:3px 7px}
+  nav.tabs{order:5;width:100%;flex-wrap:nowrap;overflow-x:auto;gap:2px;padding-bottom:2px;scrollbar-width:none}
+  nav.tabs::-webkit-scrollbar{display:none}
+  nav.tabs button{flex:0 0 auto;white-space:nowrap;padding:8px 13px;font-size:.92rem}
+  header.top .who{font-size:.75rem;padding:4px 9px}
+  main{padding:10px 8px}
+  .card{padding:14px;overflow-x:auto}
+  h2{font-size:1.25rem}
+  .grid{grid-template-columns:1fr}
+  input,select,textarea{font-size:16px}
+  .btn{min-height:42px}
+  .ov{padding:2vh 6px}.modal{padding:14px;border-radius:12px}
+  table{font-size:.85rem}
+  .agenda{max-height:78vh}.agenda table{min-width:0}
+  .agenda th,.agenda td{min-width:150px}
+  .agenda td.h,.agenda th:first-child{min-width:54px;width:54px}
+  .sc{padding:5px 10px;font-size:.8rem}
+  .sala-l{align-items:flex-start}
+  .cal{gap:3px}.cal button{min-height:54px;padding:4px}
+  .year{grid-template-columns:1fr}
+  .fgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.fgrid .fcard{padding:6px}.fgrid .fset{display:flex;gap:4px;justify-content:center}.foot{padding:4px;min-width:0}.foot img{height:72px;max-width:100%}.tgrid{grid-template-columns:repeat(2,1fr)}
+  .fbar{padding:10px}.fbar .btn{flex:1;padding:12px 10px}.fbar .small{flex-basis:100%}
+  .proxt .row{gap:6px!important}
+  .week{grid-template-columns:repeat(2,1fr)}
+  .profs{grid-template-columns:repeat(2,1fr)}
+}
