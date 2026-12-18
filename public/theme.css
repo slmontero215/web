@@ -1,0 +1,205 @@
+/* Tema visual Neo Ortopedia: se carga despues de style.css y lo redefine */
+:root{--azul:#142a8c;--azul2:#2342c4;--azul-osc:#0c1a5c;--verde:#4fb39a;--verde-osc:#2f8f78;--bg:#eef3fa;--bd:#dde5f0;--sombra:0 8px 28px rgba(20,42,140,.08);--sombra-lg:0 18px 50px rgba(12,26,92,.22);--r:16px}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI Variable","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;background:radial-gradient(1200px 420px at 90% -80px,rgba(79,179,154,.22),transparent 60%),radial-gradient(900px 400px at -10% -60px,rgba(35,66,196,.16),transparent 60%),#f3f7fc;background-attachment:fixed;letter-spacing:.005em}
+::selection{background:var(--verde);color:#fff}
+*{scrollbar-width:thin;scrollbar-color:#b8c6dd transparent}
+
+/* ---------- encabezado ---------- */
+header.top{position:sticky;top:0;z-index:30;background:linear-gradient(105deg,var(--azul-osc) 0%,var(--azul) 55%,var(--azul2) 100%);border-bottom:0;padding:10px 22px;box-shadow:0 6px 24px rgba(12,26,92,.35)}
+header.top::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:4px;background:linear-gradient(90deg,var(--verde),#9be0cc 40%,var(--verde));opacity:.95}
+header.top img{height:50px;border-radius:12px;padding:4px 10px;box-shadow:0 4px 14px rgba(0,0,0,.25);transition:transform .25s}
+header.top img:hover{transform:scale(1.05) rotate(-1deg)}
+header.top .who{background:rgba(255,255,255,.12);padding:5px 12px;border-radius:999px;font-weight:500}
+nav.tabs{gap:4px}
+nav.tabs button{border-radius:999px;padding:9px 16px;font-weight:500;color:#d6defa;transition:all .2s}
+nav.tabs button:hover{background:rgba(255,255,255,.16);color:#fff;transform:translateY(-1px)}
+nav.tabs button.on{background:#fff;color:var(--azul);font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+main{padding:26px 22px 60px;animation:subir .45s ease both}
+@keyframes subir{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes aparecer{from{opacity:0}to{opacity:1}}
+
+/* ---------- tarjetas y titulos ---------- */
+.card{border:1px solid rgba(221,229,240,.9);border-radius:var(--r);box-shadow:var(--sombra);padding:20px 22px;background:rgba(255,255,255,.96);transition:box-shadow .25s,transform .25s}
+main h2{display:flex;align-items:center;gap:12px;font-size:1.35rem;font-weight:800;letter-spacing:-.01em}
+main h2::before{content:"";width:6px;height:1.2em;border-radius:6px;background:linear-gradient(180deg,var(--verde),var(--azul2))}
+h3{font-weight:700}
+.modal h2::before{display:none}
+
+/* ---------- botones ---------- */
+button.btn,a.btn{background:linear-gradient(135deg,var(--azul2),var(--azul));border-radius:12px;padding:10px 18px;box-shadow:0 4px 12px rgba(20,42,140,.28);transition:transform .15s,box-shadow .2s,filter .2s;letter-spacing:.01em}
+button.btn:hover,a.btn:hover{background:linear-gradient(135deg,#2f52de,var(--azul2));transform:translateY(-2px);box-shadow:0 8px 20px rgba(20,42,140,.35)}
+button.btn:active{transform:translateY(0)}
+.btn.sec{background:#fff;color:var(--azul);border:1.5px solid #c5d0ee;box-shadow:none}
+.btn.sec:hover{background:#eef2ff;border-color:var(--azul2);box-shadow:0 4px 12px rgba(20,42,140,.12)}
+.btn.ver{background:linear-gradient(135deg,#5cc4aa,var(--verde-osc));box-shadow:0 4px 12px rgba(47,143,120,.35)}
+.btn.ver:hover{background:linear-gradient(135deg,#6fd3ba,var(--verde-osc));box-shadow:0 8px 20px rgba(47,143,120,.4)}
+.btn.neg{background:linear-gradient(135deg,#e5534b,#b42318);box-shadow:0 4px 12px rgba(180,35,24,.3)}
+.btn.sm{padding:5px 12px;border-radius:9px;font-size:.82rem}
+.btn:disabled{filter:grayscale(.6)}
+
+/* ---------- formularios ---------- */
+label{font-size:.74rem;letter-spacing:.04em;text-transform:uppercase;color:#6a7690;margin-bottom:5px}
+.chk{text-transform:none;letter-spacing:0;font-size:.95rem}
+input,select,textarea{border:1.5px solid #d3ddec;border-radius:11px;padding:10px 12px;background:#fbfcfe;transition:border-color .2s,box-shadow .2s,background .2s}
+input:hover,select:hover,textarea:hover{border-color:#aebddb}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--verde);box-shadow:0 0 0 4px rgba(79,179,154,.22);background:#fff}
+input[type=checkbox]{accent-color:var(--verde-osc);width:18px;height:18px}
+
+/* ---------- tablas ---------- */
+table{border-collapse:separate;border-spacing:0}
+th{color:var(--azul);font-size:.7rem;letter-spacing:.08em;border-bottom:2px solid var(--verde);background:linear-gradient(180deg,#f7faff,#fff)}
+td{border-bottom:1px solid #eef2f8;padding:10px 8px}
+tr.clk{transition:background .15s}tr.clk:hover td{background:linear-gradient(90deg,#eaf7f3,#f4f8ff)}
+tr.clk:hover td:first-child{box-shadow:inset 4px 0 0 var(--verde)}
+
+/* ---------- etiquetas ---------- */
+.badge{padding:3px 11px;font-weight:700;letter-spacing:.01em;border:1px solid rgba(20,42,140,.08)}
+.b-confirmado,.b-enviado{background:#d9f4e8;color:#16764f;border-color:#b3e4cd}
+.b-pendiente,.b-manual{background:#fff0cc;color:#96640a;border-color:#f6dc97}
+.b-ausente,.b-cancelado,.b-error{background:#fde1de;color:#a4221a;border-color:#f6bdb7}
+.b-en_espera,.b-atendiendo{background:#dce8ff;color:#1f4bc9;border-color:#b9cffb}
+.alert{border-radius:12px;border-left:5px solid var(--azul2)}.alert.ok{border-left-color:var(--verde-osc)}.alert.warn{border-left-color:#e0a42b}.alert.err{border-left-color:#d23b30}
+
+/* ---------- pestañas internas ---------- */
+.tabs2{border-bottom:0;background:#e6edf8;padding:5px;border-radius:14px;display:inline-flex;margin-bottom:18px}
+.tabs2 button{border:0;border-radius:10px;margin:0;padding:9px 18px;font-weight:600;transition:all .2s}
+.tabs2 button:hover{color:var(--azul)}
+.tabs2 button.on{background:#fff;color:var(--azul);box-shadow:0 3px 10px rgba(20,42,140,.14)}
+
+/* ---------- agenda ---------- */
+.agenda{border:0;border-radius:var(--r);box-shadow:var(--sombra)}
+.agenda th{background:linear-gradient(180deg,#f2f6ff,#fff);border-bottom:2px solid var(--verde);padding:12px 8px}
+.agenda td{border-right:1px solid #f0f3f9}
+.agenda td.h{background:linear-gradient(90deg,#f1f5fd,#fafcff);color:var(--azul);font-size:.95rem;border-right:2px solid #e2e9f6}
+.slot{border:1.5px dashed #cbd9e6;background:transparent;border-radius:9px;color:#9aa8bd;transition:all .18s;font-size:.8rem}
+.slot:hover{border:1.5px solid var(--verde);background:linear-gradient(135deg,#eaf9f4,#f4fffb);color:var(--verde-osc);transform:scale(1.02);box-shadow:0 4px 12px rgba(79,179,154,.25);font-weight:700}
+.turno{border-left-width:6px;border-radius:10px;box-shadow:0 2px 8px rgba(20,42,140,.1);transition:transform .15s,box-shadow .2s}
+.turno:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(20,42,140,.2)}
+.turno b{font-weight:700}
+.cal button{border-radius:12px;transition:all .18s;border:1.5px solid #e3eaf5}
+.cal button:hover{transform:translateY(-3px);box-shadow:0 8px 18px rgba(20,42,140,.14);border-color:var(--verde)}
+.cal button.hoy{outline:0;background:linear-gradient(135deg,#eaf9f4,#fff);border-color:var(--verde);box-shadow:0 0 0 3px rgba(79,179,154,.3)}
+.cal button .n{background:linear-gradient(135deg,var(--azul2),var(--azul));box-shadow:0 2px 6px rgba(20,42,140,.35)}
+.mini button{border-radius:6px;transition:transform .12s}.mini button:hover{transform:scale(1.25);position:relative;z-index:1}
+.mini button.l3{background:#4fb39a}
+
+/* ---------- historia clinica ---------- */
+.hist{border-left:0;position:relative;padding:8px 0 8px 22px;margin:0 0 6px}
+.hist::before{content:"";position:absolute;left:5px;top:0;bottom:-6px;width:3px;background:linear-gradient(180deg,var(--verde),#cfe9e2);border-radius:3px}
+.hist::after{content:"";position:absolute;left:0;top:13px;width:13px;height:13px;border-radius:50%;background:#fff;border:3px solid var(--verde-osc);box-shadow:0 0 0 4px rgba(79,179,154,.18)}
+.hist .d{font-size:1rem}
+.hist pre{background:#f6f9fd;border-radius:10px;padding:10px 12px;margin-top:6px}
+
+/* ---------- buscador / modal / aviso ---------- */
+.found{border-radius:12px;box-shadow:var(--sombra);border:1px solid var(--bd)}
+.found div{transition:background .12s}
+.ov{backdrop-filter:blur(4px);background:rgba(12,26,92,.55);animation:aparecer .2s ease both}
+.modal{border-radius:20px;box-shadow:var(--sombra-lg);padding:26px;border-top:6px solid var(--verde);animation:subir .28s ease both}
+.toast{border-radius:14px;padding:12px 22px;background:linear-gradient(135deg,var(--azul2),var(--azul-osc));font-weight:600;box-shadow:var(--sombra-lg);animation:subir .3s ease both}
+.toast.err{background:linear-gradient(135deg,#e5534b,#a4221a)}
+
+/* ---------- ingreso del personal ---------- */
+body:has(.login){background:radial-gradient(800px 500px at 15% 10%,rgba(79,179,154,.55),transparent 60%),radial-gradient(900px 600px at 90% 90%,rgba(35,66,196,.7),transparent 60%),linear-gradient(135deg,var(--azul-osc),var(--azul) 60%,#1b3aa6);background-attachment:fixed;min-height:100vh}
+.login{margin:9vh auto;max-width:430px;padding:34px 34px 28px;border-radius:24px;border:0;box-shadow:0 30px 80px rgba(0,0,0,.4);animation:subir .5s ease both}
+.login img{max-height:130px;margin-bottom:6px;filter:drop-shadow(0 6px 10px rgba(20,42,140,.18))}
+.login h2{justify-content:center;font-size:1.2rem}.login h2::before{display:none}
+.login .btn{padding:12px;font-size:1.02rem;border-radius:14px}
+
+/* ---------- portal de pacientes ---------- */
+.hero{max-width:760px;margin:0 auto 18px;padding:34px 30px;border-radius:24px;color:#fff;position:relative;overflow:hidden;background:linear-gradient(120deg,var(--azul-osc),var(--azul2) 65%,#3b82c4);box-shadow:var(--sombra-lg)}
+.hero::before{content:"";position:absolute;right:-70px;top:-60px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(79,179,154,.75),rgba(79,179,154,0) 68%)}
+.hero::after{content:"";position:absolute;left:-40px;bottom:-110px;width:520px;height:200px;border-radius:50%;border-top:10px solid rgba(79,179,154,.55);transform:rotate(-8deg)}
+.hero h1{color:#fff;font-size:1.9rem;margin:0 0 6px;position:relative;letter-spacing:-.02em}
+.hero p{margin:0;opacity:.92;position:relative;max-width:46ch}
+.hero .pill{display:inline-block;background:rgba(255,255,255,.18);border-radius:999px;padding:4px 14px;font-size:.82rem;margin:12px 8px 0 0;position:relative;font-weight:600}
+.week .day{border:0;border-radius:14px;box-shadow:var(--sombra);padding:12px 10px;background:#fff}
+.week .day h4{padding-bottom:6px;border-bottom:2px solid var(--verde);margin-bottom:8px}
+.week .day button{border-radius:10px;border:1.5px solid #bfe5da;background:#f4fcf9;transition:all .15s}
+.week .day button:hover{background:linear-gradient(135deg,#5cc4aa,var(--verde-osc));color:#fff;transform:scale(1.05);box-shadow:0 5px 14px rgba(47,143,120,.4)}
+
+@media(max-width:640px){header.top{padding:8px 12px}.hero{padding:24px 20px;border-radius:18px}.hero h1{font-size:1.5rem}.tabs2{display:flex;overflow:auto}.card{padding:16px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{header.top{display:none}body{background:#fff}.card{box-shadow:none}}
+
+.hero>*{position:relative;z-index:1}.hero::before,.hero::after{z-index:0}
+
+/* ---------- fotos de profesionales ---------- */
+img.av{border-radius:50%;object-fit:cover;background:#e3ecfa;border:2px solid #fff;box-shadow:0 2px 8px rgba(20,42,140,.25);flex:none}
+img.av.sm{width:40px;height:40px}img.av.md{width:64px;height:64px}img.av.lg{width:96px;height:96px;border-width:3px}
+.agenda th img.av{margin-bottom:4px}
+.foto-box{display:flex;gap:16px;align-items:center;background:#f4f8fd;border-radius:14px;padding:12px 14px}
+.profs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:6px}
+.pcard{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 8px;border:2px solid var(--bd);border-radius:16px;background:#fff;cursor:pointer;font:inherit;font-weight:600;color:var(--azul);transition:all .18s}
+.pcard img.av.md{width:78px;height:78px}
+.pcard:hover{border-color:var(--verde);transform:translateY(-3px);box-shadow:var(--sombra)}
+.pcard.on{border-color:var(--verde-osc);background:linear-gradient(180deg,#eaf9f4,#fff);box-shadow:0 0 0 4px rgba(79,179,154,.25)}
+.pcard.on img.av{border-color:var(--verde)}
+
+input[type=file]{padding:6px}input[type=file]::file-selector-button{background:linear-gradient(135deg,var(--azul2),var(--azul));color:#fff;border:0;border-radius:8px;padding:7px 14px;margin-right:10px;font:inherit;font-weight:600;cursor:pointer}
+
+/* ---------- ficha ortopodologica ---------- */
+.fset{border:0;padding:0;margin:0;min-width:0}.fset:disabled{opacity:.92}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.fcard{border:2px solid var(--bd);border-radius:16px;padding:10px 10px 12px;text-align:center;background:#fff;transition:border-color .2s}
+.fcard:has(.foot.on){border-color:var(--verde);background:linear-gradient(180deg,#f2fbf8,#fff)}
+.fcard b{display:block;color:var(--azul);margin-bottom:8px}
+.feet{display:flex;gap:10px;justify-content:center}
+.foot{border:2px solid transparent;background:#f6f8fc;border-radius:12px;padding:6px 8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font:inherit;font-size:.75rem;font-weight:700;color:var(--mut);transition:all .15s}
+.foot img{height:92px;width:auto;max-width:80px;object-fit:contain;filter:grayscale(.85) opacity(.6);transition:filter .15s}
+.foot:hover{border-color:var(--verde)}
+.foot.on{border-color:var(--verde-osc);background:#e4f6f0;color:var(--verde-osc);box-shadow:0 4px 12px rgba(47,143,120,.3)}
+.foot.on img{filter:none}
+.fset:disabled .foot{cursor:default}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px}
+.tg{display:flex;flex-direction:column;gap:6px;align-items:flex-start}.tprev{height:110px;width:auto;border-radius:10px;background:#f6f8fc;padding:6px}
+.fbar{position:sticky;bottom:0;display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);padding:14px 18px;border-radius:16px;box-shadow:0 -6px 24px rgba(20,42,140,.14);margin-top:6px}
+.fbar .btn{padding:12px 22px}
+@media print{.fbar{display:none}.fcard,.card{break-inside:avoid}}
+
+/* ---------- sala de atencion en la agenda ---------- */
+.sala{padding:14px 18px}
+.sala-top{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sc{border-radius:999px;padding:6px 14px;font-size:.88rem;background:#eef2fb;color:#344}.sc b{font-size:1.1rem;margin-right:4px}
+.sc-esp{background:#fff0cc;color:#7a5200}.sc-at{background:#dce8ff;color:#1a3fb0}.sc-ter{background:#d9f4e8;color:#16764f}.sc-aus{background:#fde1de;color:#a4221a}.sc-por{background:#eef2fb;color:var(--azul)}
+.sala-l{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px dashed var(--bd)}
+.sl{font-weight:800;font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;padding:3px 10px;border-radius:8px}.sl.at{background:#1f4bc9;color:#fff}.sl.esp{background:#e0a42b;color:#fff}
+.chip-p{border:1.5px solid #cdd9f3;background:#fff;border-radius:999px;padding:5px 14px;cursor:pointer;font:inherit;font-weight:700;color:var(--azul);transition:all .15s}
+.chip-p small{font-weight:500;color:var(--mut);margin-left:4px}.chip-p:hover{border-color:var(--verde);background:#eaf7f3}
+.live{display:inline-flex;align-items:center;gap:6px;background:#1f4bc9;color:#fff;border-radius:999px;padding:2px 11px;font-size:.72rem;font-weight:800;letter-spacing:.05em}
+.live i{width:9px;height:9px;border-radius:50%;background:#7cf0c8;box-shadow:0 0 0 0 rgba(124,240,200,.8);animation:latido 1.4s infinite}
+@keyframes latido{0%{box-shadow:0 0 0 0 rgba(124,240,200,.8)}70%{box-shadow:0 0 0 9px rgba(124,240,200,0)}100%{box-shadow:0 0 0 0 rgba(124,240,200,0)}}
+.turno.atendiendo{border-color:#1f4bc9;background:linear-gradient(90deg,#dfe9ff,#eef3ff);box-shadow:0 0 0 2px rgba(31,75,201,.35),0 6px 16px rgba(31,75,201,.25)}
+.turno.en_espera{border-color:#e0a42b;background:#fff4d6}
+.turno.atendido{opacity:.7}
+.pstat{display:inline-block;margin:3px 3px 0;padding:2px 9px;border-radius:999px;font-size:.68rem;font-weight:800;letter-spacing:.02em;text-transform:none}
+.pstat.free{background:#d9f4e8;color:#16764f}.pstat.busy{background:#1f4bc9;color:#fff;animation:parpadeo 2s infinite}.pstat.wait{background:#fff0cc;color:#7a5200}
+@keyframes parpadeo{50%{opacity:.72}}
+
+/* ---------- filtro por profesional en la agenda ---------- */
+.agenda th.pth{cursor:pointer;transition:background .15s}
+.agenda th.pth:hover{background:linear-gradient(180deg,#e6f6f1,#fff)}
+.agenda th.pth:hover img.av{transform:scale(1.12);border-color:var(--verde)}
+.agenda th.pth img.av{transition:transform .15s,border-color .15s}
+.agenda th.pth.sel{background:linear-gradient(180deg,#dff3ec,#fff)}
+.agenda th .vt{display:inline-block;margin-top:3px;font-size:.66rem;font-weight:700;color:var(--verde-osc);text-transform:none;letter-spacing:0}
+.turno .pl{display:block;color:var(--azul);font-weight:700}
+
+/* ---------- lineas entre horarios de la agenda ---------- */
+.agenda tbody td{border-bottom:1.5px solid #c9d6ea;padding-top:6px;padding-bottom:6px}
+.agenda tbody tr.hora td{border-top:2.5px solid #7f95c9}
+.agenda tbody tr:hover td:not(.h){background:rgba(79,179,154,.06)}
+.agenda td.h{font-variant-numeric:tabular-nums;border-bottom:1.5px solid #c9d6ea}
+.agenda tbody tr:not(.hora) td.h{font-weight:600;color:#6a7690;font-size:.88rem}
+
+/* sin domingos */
+.cal.s6,.mini.s6{grid-template-columns:repeat(6,1fr)}
+
+/* ---------- horarios libres / tomados ---------- */
+.week .day button.tomado{background:#e9ecf1;border:1.5px solid #d3d8e2;color:#9aa3b5;text-decoration:line-through;cursor:not-allowed;font-weight:500;box-shadow:none}
+.week .day button.tomado:hover{background:#e9ecf1;color:#9aa3b5;transform:none;box-shadow:none}
+.leyenda{margin:12px 2px 0;font-size:.85rem;color:var(--mut);display:flex;gap:6px;align-items:center}
+.leyenda .lg{display:inline-block;width:16px;height:16px;border-radius:5px;margin-left:10px}
+.leyenda .lg.libre{background:#f4fcf9;border:1.5px solid var(--verde)}.leyenda .lg.tomado{background:#e9ecf1;border:1.5px solid #d3d8e2}
+
+.proxt{border-left:5px solid var(--verde);background:linear-gradient(90deg,#f0fbf7,#fff)}
